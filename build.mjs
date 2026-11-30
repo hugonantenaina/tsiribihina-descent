@@ -22,6 +22,7 @@ const abs = (p = "") => SITE_URL + p;
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const photo = (k) => PHOTOS[k];
 const priceLabel = (t) => t.price || "Free quote on WhatsApp";
+const BLOG = await import("./blog.mjs");
 
 /* ── Sary responsive ── */
 function picture(k, { sizes = "100vw", cls = "", eager = false, w = 1600 } = {}) {
@@ -47,6 +48,7 @@ const NAV = [
   ["pirogue-or-chaland/", "Pirogue or Chaland"],
   ["when-to-go/", "When to go"],
   ["faq/", "FAQ"],
+  ["blog/", "Guides"],
   ["about/", "About"],
 ];
 
@@ -131,6 +133,7 @@ ${body}
       <a href="${link("when-to-go/")}">When to go & what to bring</a>
       <a href="${link("faq/")}">FAQ</a>
       <a href="${link("about/")}">About us</a>
+      <a href="${link("blog/")}">Travel guides</a>
     </div>
     <div>
       <p class="ftr-h">Contact</p>
@@ -286,6 +289,7 @@ ${hero({ k: "river", eyebrow: "Western Madagascar · April to November", h1: "Ts
     <p><a class="textlink" href="${link("faq/")}">All questions ${ICON.arrow}</a></p>
   </div>
 </section>
+${BLOG.homeGuides({ link, esc, ICON })}
 ${ctaBand()}`,
   jsonld: [faqLd(FAQ.slice(0, 5))],
 }));
@@ -521,6 +525,9 @@ ${hero({ k: "river", eyebrow: "Free quote", h1: "Plan your river trip", sub: "Fi
   jsonld: [crumbs([["contact/", "Contact"]])],
 }));
 
+/* ── BLOG ── */
+for (const p of BLOG.blogPages({ layout, hero, esc, link, abs, img, photo, picture, faqBlock, faqLd, crumbs, ctaBand, tripCard, TRIPS, ICON, BRAND })) add(p.route, p.html);
+
 /* META_CHECK */
 for (const p of pages) { const m = p.html.match(/<meta name="description" content="([^"]*)"/); const n = m ? m[1].replace(/&[a-z]+;/g, "x").length : 0; if (n < 50 || n > 160) console.warn(`⚠ description ${n} litera: /${p.route}`); }
 
@@ -560,6 +567,9 @@ ${TRIPS.map((t) => `- [${t.name}](${abs(t.slug + "/")}): ${t.days} days, ${t.rou
 - [When to go & what to bring](${abs("when-to-go/")})
 - [FAQ](${abs("faq/")})
 - [Free quote](${abs("contact/")})
+
+## Travel guides
+${BLOG.POSTS.map((p) => `- [${p.title}](${abs("blog/" + p.slug + "/")})`).join("\n")}
 `);
 
 /* static assets */
