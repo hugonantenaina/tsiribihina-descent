@@ -212,7 +212,7 @@ const add = (route, html) => pages.push({ route, html });
 add("", layout({
   route: "",
   title: "Tsiribihina River Descent, Madagascar — Pirogue & Chaland Trips",
-  description: "Descend the Tsiribihina River in western Madagascar: 3 days by pirogue or chaland from Miandrivazo to Belo, camping on sandbanks, then Kirindy, the Baobabs or the Tsingy. Free quote on WhatsApp.",
+  description: "Tsiribihina River descent in western Madagascar: 3 days by pirogue or chaland, sandbank camps, then Kirindy, the Baobabs or the Tsingy. Free quote.",
   body: `
 ${hero({ k: "river", eyebrow: "Western Madagascar · April to November", h1: "Tsiribihina River Descent", sub: "Three days on the river through gorges, Sakalava villages and wild sandbank camps — by traditional pirogue or by chaland. Then on to Kirindy, the Baobabs or the Tsingy." })}
 <section class="facts wrap" aria-label="Key facts">
@@ -311,7 +311,7 @@ for (const t of TRIPS) {
   add(t.slug + "/", layout({
     route: t.slug + "/",
     title: `${t.name} — ${t.days} Days | ${BRAND}`,
-    description: `${t.lead.slice(0, 150).replace(/\s+\S*$/, "")}… ${t.days} days, ${t.route}. Free quote on WhatsApp.`,
+    description: t.meta,
     ogPhoto: t.photo,
     body: `
 ${hero({ k: t.photo, eyebrow: `${t.days} days · ${t.nights} nights`, h1: esc(t.name), sub: esc(t.lead), small: true })}
@@ -380,7 +380,7 @@ const boatFaq = FAQ.filter((f) => /pirogue|chaland|children/i.test(f.q));
 add("pirogue-or-chaland/", layout({
   route: "pirogue-or-chaland/",
   title: "Pirogue or Chaland on the Tsiribihina? How to Choose | " + BRAND,
-  description: "Tsiribihina River by traditional pirogue or by motorised chaland with a roof? Comfort, who each boat suits and how the days compare — explained by our local team.",
+  description: "Tsiribihina River by traditional pirogue or motorised chaland with a roof? Comfort, who each boat suits and how the days compare.",
   body: `
 ${hero({ k: "river2", eyebrow: "Choose your boat", h1: "Pirogue or Chaland?", sub: "Same river, same camps, same waterfall. Two very different ways to travel.", small: true })}
 <section class="sec wrap narrow">
@@ -520,6 +520,9 @@ ${hero({ k: "river", eyebrow: "Free quote", h1: "Plan your river trip", sub: "Fi
 </section>`,
   jsonld: [crumbs([["contact/", "Contact"]])],
 }));
+
+/* META_CHECK */
+for (const p of pages) { const m = p.html.match(/<meta name="description" content="([^"]*)"/); const n = m ? m[1].replace(/&[a-z]+;/g, "x").length : 0; if (n < 50 || n > 160) console.warn(`⚠ description ${n} litera: /${p.route}`); }
 
 /* ══════════════════ WRITE ══════════════════ */
 fs.rmSync(OUT, { recursive: true, force: true });

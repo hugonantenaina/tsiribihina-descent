@@ -27,6 +27,7 @@ export const PHOTOS = {
 export const TRIPS = [
   {
     slug: "tsiribihina-river-descent-3-days",
+    meta: "The classic 3-day Tsiribihina River descent from Miandrivazo to Belo: gorges, a waterfall, Sakalava villages and two nights camping on sandbanks.",
     name: "The Classic Tsiribihina Descent",
     short: "Classic Descent",
     days: 3, nights: 2,
@@ -43,6 +44,7 @@ export const TRIPS = [
   },
   {
     slug: "tsiribihina-river-kirindy-forest-4-days",
+    meta: "4 days: the Tsiribihina River descent by pirogue or chaland, then a night walk in Kirindy Forest to look for the fossa and lemurs.",
     name: "River & Kirindy Forest",
     short: "River + Kirindy",
     days: 4, nights: 3,
@@ -60,6 +62,7 @@ export const TRIPS = [
   },
   {
     slug: "tsiribihina-river-kirindy-baobabs-5-days",
+    meta: "5 days in western Madagascar: Tsiribihina River descent, Kirindy Forest and sunset at the Avenue of the Baobabs near Morondava.",
     name: "River, Kirindy & the Baobabs",
     short: "River + Kirindy + Baobabs",
     days: 5, nights: 4,
@@ -78,6 +81,7 @@ export const TRIPS = [
   },
   {
     slug: "tsiribihina-river-tsingy-kirindy-6-days",
+    meta: "6 days: Tsiribihina River descent, a guided hike in the Tsingy de Bemaraha, Kirindy Forest and the Avenue of the Baobabs.",
     name: "River, Tsingy & Kirindy",
     short: "River + Tsingy + Kirindy",
     days: 6, nights: 5,
@@ -97,6 +101,7 @@ export const TRIPS = [
   },
   {
     slug: "grand-tsiribihina-expedition-8-days",
+    meta: "8-day overland trip from Antananarivo: the highlands, Tsiribihina River, Tsingy de Bemaraha, Kirindy Forest and the Baobabs.",
     name: "The Grand Tsiribihina Expedition",
     short: "Grand Expedition",
     days: 8, nights: 7,

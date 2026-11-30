@@ -8,8 +8,8 @@
        "https://ANARANAO-GITHUB.github.io/tsiribihina-descent/"
    • Rehefa voavidy ny domaine:
        "https://www.tsiribihinadescent.com/"  (dia apetraho ao amin'ny CNAME koa)  */
-export const SITE_URL = "https://www.tsiribihinadescent.com/";
-export const CUSTOM_DOMAIN = "www.tsiribihinadescent.com";
+export const SITE_URL = "https://tsiribihinadescent.com/";
+export const CUSTOM_DOMAIN = "tsiribihinadescent.com";
 
 export const BRAND = "Tsiribihina Descent";
 export const TAGLINE = "Tsiribihina River trips by pirogue or chaland — Madagascar";
