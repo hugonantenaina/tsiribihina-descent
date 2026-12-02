@@ -66,6 +66,12 @@
 .bk-ok{text-align:center;padding:40px 20px;border:1px solid #e5dccb;border-radius:18px;background:#fff}
 .bk-ok .ref{font-size:1.4rem;font-weight:700;letter-spacing:.04em;color:#0f3b39}
 .bk-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:10px}.bk-rooms small{font-weight:400;color:#6b6255;font-size:.8rem}
+.bk-dt{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.95rem}.bk-dt th,.bk-dt td{text-align:left;padding:9px 10px;border-bottom:1px solid #eee3d1;vertical-align:top}.bk-dt th{width:38%;color:#5c5346;font-weight:600}
+.bk-dt tr.h td{background:#0f3b39;color:#fff;font-weight:700;letter-spacing:.03em;border:0}.bk-dt tr.tot td,.bk-dt tr.tot th{font-weight:700;font-size:1.05rem;color:#0f3b39}
+.bk-review,.bk-okbox{border:1px solid #e5dccb;border-radius:18px;background:#fff;padding:22px;margin-top:8px}
+.bk-ok{text-align:left}.bk-ok .ref{display:inline-block;background:#f6efe3;border:1px dashed #0f3b39;border-radius:10px;padding:8px 14px}
+.bk-badge{display:inline-block;background:#e8f5ec;color:#1f7a45;border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85rem}
+@media print{.hdr,.ftr,.hero,.wa-float,.bk-steps,.noprint,.band{display:none!important}.bk-okbox{border:0;padding:0}}
 .bk-hp{position:absolute;left:-9999px}.bk-err{color:#b3261e;font-weight:600}
 </style>
 
@@ -140,7 +146,7 @@
         <input type="checkbox" name="botcheck" class="bk-hp" tabindex="-1" autocomplete="off">
       </fieldset>
       <p class="bk-err" id="bk-err" role="alert" hidden></p>
-      <button class="btn btn-gold btn-full" type="submit" id="bk-btn">Send my booking request <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn btn-gold btn-full" type="submit" id="bk-btn">Review my booking <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="small muted center">No payment now. We check availability and email you within 24 hours (Mon–Sat, 8:00–22:00 (Madagascar time, UTC+3)).<br>Prefer to write? <a class="textlink" href="mailto:tsiribihinadescent@gmail.com?subject=Booking%20request%20%E2%80%94%20Tsiribihina">tsiribihinadescent@gmail.com</a> · <a class="textlink" href="https://wa.me/261331847692" target="_blank" rel="noopener">WhatsApp</a></p>
     </form>
     <aside class="bk-sum" aria-live="polite">
@@ -151,12 +157,36 @@
       <p>Deposit 30% after confirmation, by bank transfer or Wise. Balance before departure.</p>
     </aside>
   </div>
+  <div class="bk-review" id="bk-review" hidden>
+    <h2>Check your booking before sending</h2>
+    <p class="bk-warn"><strong>Please check every detail carefully.</strong> When you press “Confirm and send”, your request is registered with a booking reference. If something is wrong, press “Edit” now — please do not send a second request afterwards; reply to our email instead.</p>
+    <p class="bk-warn" id="bk-dup" hidden></p>
+    <div id="bk-rv"></div>
+    <label style="display:block;margin:0 0 14px"><input type="checkbox" id="bk-chk"> I have checked my dates, travellers, rooms and contact details.</label>
+    <p class="bk-err" id="bk-err2" role="alert" hidden></p>
+    <div class="cta-row"><button type="button" class="btn btn-dark" id="bk-edit">← Edit my booking</button><button type="button" class="btn btn-gold" id="bk-send">Confirm and send ✓</button></div>
+  </div>
   <div class="bk-ok" id="bk-ok" hidden>
-    <h2>Thank you — your request is on its way</h2>
-    <p>Your booking reference:</p>
-    <p class="ref" id="bk-ref"></p>
-    <p>We check the boat and crew for your dates and email you within 24 hours with your confirmed program and the deposit instructions (bank transfer or Wise).</p>
-    <p class="cta-row" style="justify-content:center"><a class="btn btn-wa" id="bk-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> Also send it on WhatsApp</a> <a class="btn btn-dark" id="bk-mail">✉ Also send it by email</a></p>
+    <div class="bk-okbox">
+      <p><span class="bk-badge">✓ Request received</span></p>
+      <h2>Thank you — your booking request is registered</h2>
+      <p>Your booking reference: <span class="ref" id="bk-ref"></span></p>
+      <p>Keep this reference. Below is everything you sent us — you can print it or save it as a PDF.</p>
+      <div id="bk-okd"></div>
+      <h3>What happens next</h3>
+      <ol>
+        <li>We check the boat, crew and hotels for your dates.</li>
+        <li>Within 24 hours we email you your confirmed program and final price.</li>
+        <li>You pay a 30% deposit by bank transfer or Wise to confirm; the balance is due before departure.</li>
+      </ol>
+      <p class="small muted">Not received our email within 24 hours? Check your spam folder, then contact us with your reference.</p>
+      <div class="cta-row noprint">
+        <button type="button" class="btn btn-gold" onclick="window.print()">🖨 Print / save as PDF</button>
+        <a class="btn btn-dark" id="bk-mail">✉ Email us about this booking</a>
+        <a class="btn btn-wa" id="bk-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> WhatsApp us</a>
+      </div>
+      <p class="small muted noprint">Need to change something? Use the buttons above and quote your reference — please don't send a new booking request.</p>
+    </div>
   </div>
 </section>
 <script>window.BOOKING={"key":"87816356-bdc0-4955-aaf3-7d08eee1832d","wa":"261331847692","classic":{"2":405,"3":345,"4":310,"5":280,"6":260,"7":235,"8":220,"9":200,"10":185,"11":175,"12":160,"13":155,"14":145},"boat":{"2":353,"3":308,"4":283,"5":255,"6":235,"7":217,"8":201,"9":180,"10":171,"11":158,"12":147,"13":140,"14":132},"circuit":{"tsiribihina-river-kirindy-forest-4-days":{"2":715,"3":560,"4":485},"tsiribihina-river-kirindy-baobabs-5-days":{"2":825,"3":640,"4":550},"tsiribihina-river-tsingy-kirindy-6-days":{"2":915,"3":700,"4":595},"grand-tsiribihina-expedition-8-days":{"2":1265,"3":940,"4":780}},"child":[[0,4,0],[5,7,0.7],[8,10,0.85]],"deposit":30,"minDays":30,"brand":"Tsiribihina Descent","hotels":[{"city":"Antananarivo","name":"Kavitaha","cat":"Economy","formula":"Room only","bf":4,"p":{"double":[25,0],"single":[25,0],"twin":[25,0],"triple":[39,1],"family":[39,0]}},{"city":"Antananarivo","name":"Chalet des Roses","cat":"Standard","formula":"Room only","bf":8,"p":{"double":[43,0],"single":[43,0],"twin":[43,0],"triple":[65,1],"family":[86,1]}},{"city":"Antananarivo","name":"Gassy Country House","cat":"Standard","formula":"Room only","bf":8,"p":{"double":[51,0],"single":[51,0],"twin":[51,0],"triple":[77,1],"family":[102,1]}},{"city":"Antananarivo","name":"Sakamanga","cat":"Standard","formula":"Room only","bf":9,"p":{"double":[36,0],"single":[36,0],"twin":[36,0],"triple":[54,1],"family":[72,1]}},{"city":"Antananarivo","name":"Bois Vert","cat":"Luxury","formula":"Room only","bf":16,"p":{"double":[84,0],"single":[84,0],"twin":[90,0],"triple":[155,1],"family":[155,0]}},{"city":"Antananarivo","name":"Nosy Manga","cat":"Luxury","formula":"Room only","bf":12,"p":{"double":[87,0],"single":[87,0],"twin":[87,0],"triple":[147,1],"family":[147,0]}},{"city":"Antananarivo","name":"Palissandre Hotel & Spa","cat":"Luxury","formula":"Breakfast included","bf":0,"p":{"double":[126,0],"single":[113,0],"twin":[126,0],"triple":[242,0],"family":[252,1]}},{"city":"Antananarivo","name":"La Varangue","cat":"Luxury","formula":"Room only","bf":24,"p":{"double":[113,0],"single":[113,0],"twin":[113,0],"triple":[170,1],"family":[226,1]}},{"city":"Antananarivo","name":"Relais des Plateaux","cat":"Luxury","formula":"Room only","bf":0,"p":{"double":[159,0],"single":[153,0],"twin":[159,0],"triple":[327,1],"family":[327,0]}},{"city":"Antsirabe","name":"Le Grenat","cat":"Economy","formula":"Room only","bf":7,"p":{"double":[31,0],"single":[26,0],"twin":[31,0],"triple":[39,0],"family":[46,0]}},{"city":"Antsirabe","name":"Hotel Vatola","cat":"Economy","formula":"Room only","bf":6,"p":{"double":[35,0],"single":[35,0],"twin":[42,0],"triple":[48,0],"family":[55,0]}},{"city":"Antsirabe","name":"Souimanga","cat":"Standard","formula":"Room only","bf":6,"p":{"double":[41,0],"single":[41,0],"twin":[49,0],"triple":[69,1],"family":[69,0]}},{"city":"Antsirabe","name":"Karibotel","cat":"Standard","formula":"Room only","bf":4,"p":{"double":[45,0],"single":[45,0],"twin":[45,0],"triple":[51,1],"family":[51,0]}},{"city":"Antsirabe","name":"Arotel","cat":"Standard","formula":"Room only","bf":9,"p":{"double":[46,0],"single":[46,0],"twin":[46,0],"triple":[69,1],"family":[92,1]}},{"city":"Antsirabe","name":"Centrest","cat":"Standard","formula":"Room only","bf":11,"p":{"double":[48,0],"single":[48,0],"twin":[48,0],"triple":[57,0],"family":[64,0]}},{"city":"Antsirabe","name":"Chambres du Voyageur","cat":"Standard","formula":"Room only","bf":7,"p":{"double":[52,0],"single":[52,0],"twin":[55,0],"triple":[64,0],"family":[75,0]}},{"city":"Antsirabe","name":"Couleur Cafe","cat":"Standard","formula":"Room only","bf":12,"p":{"double":[67,0],"single":[67,0],"twin":[67,0],"triple":[84,0],"family":[100,0]}},{"city":"Antsirabe","name":"Hotel Thermal","cat":"Luxury","formula":"Room only","bf":11,"p":{"double":[90,0],"single":[77,0],"twin":[90,0],"triple":[135,1],"family":[180,1]}},{"city":"Miandrivazo","name":"Princesse du Tsiribihina","cat":"Economy","formula":"Room only","bf":8,"p":{"double":[36,0],"single":[34,0],"twin":[36,0],"triple":[53,1],"family":[53,0]}},{"city":"Miandrivazo","name":"Soa Lia Hotel","cat":"Standard","formula":"Room only","bf":7,"p":{"double":[39,0],"single":[39,0],"twin":[52,0],"triple":[67,0],"family":[103,0]}},{"city":"Miandrivazo","name":"Eden du Tsiribihina","cat":"Standard","formula":"Room only","bf":8,"p":{"double":[60,0],"single":[60,0],"twin":[60,0],"triple":[87,0],"family":[97,0]}},{"city":"Morondava","name":"Trecicogne","cat":"Economy","formula":"Room only","bf":10,"p":{"double":[20,0],"single":[20,0],"twin":[40,0],"triple":[54,0],"family":[87,0]}},{"city":"Morondava","name":"Le Renala","cat":"Standard","formula":"Room only","bf":9,"p":{"double":[49,0],"single":[49,0],"twin":[49,0],"triple":[72,1],"family":[72,0]}},{"city":"Morondava","name":"Chez Maggie","cat":"Standard","formula":"Room only","bf":9,"p":{"double":[56,0],"single":[56,0],"twin":[56,0],"triple":[63,1],"family":[63,0]}},{"city":"Morondava","name":"Vezo Beach","cat":"Standard","formula":"Room only","bf":6,"p":{"double":[64,0],"single":[64,0],"twin":[64,0],"triple":[96,1],"family":[128,1]}},{"city":"Morondava","name":"Baobab Cafe","cat":"Standard","formula":"Room only","bf":9,"p":{"double":[66,0],"single":[66,0],"twin":[66,0],"triple":[87,1],"family":[87,0]}},{"city":"Morondava","name":"Palissandre Cote Ouest","cat":"Luxury","formula":"Half board","bf":0,"p":{"double":[249,0],"single":[207,0],"twin":[249,0],"triple":[299,0],"family":[498,1]}},{"city":"Kirindy","name":"Kirindy Forest Lodge","cat":"Economy","formula":"Room only","bf":7,"p":{"double":[41,0],"single":[41,0],"twin":[41,0],"triple":[53,0],"family":[66,0]}},{"city":"Kirindy","name":"Tsangajoly Lodge","cat":"Standard","formula":"Breakfast included","bf":0,"p":{"double":[54,0],"single":[54,0],"twin":[54,0],"triple":[81,1],"family":[108,1]}},{"city":"Kirindy","name":"Relais du Kirindy","cat":"Luxury","formula":"Room only","bf":16,"p":{"double":[79,0],"single":[79,0],"twin":[79,0],"triple":[115,0],"family":[152,0]}},{"city":"Kirindy","name":"Akiba Forest Lodge","cat":"Luxury","formula":"Half board + excursions","bf":0,"p":{"double":[172,0],"single":[215,0],"twin":[172,0],"triple":[258,1],"family":[344,1]}},{"city":"Bekopaka","name":"Tanankoay Lodge","cat":"Economy","formula":"Room only","bf":7,"p":{"double":[23,0],"single":[23,0],"twin":[39,0],"triple":[48,0],"family":[52,0]}},{"city":"Bekopaka","name":"Orchidee du Bemaraha","cat":"Standard","formula":"Room only","bf":7,"p":{"double":[44,0],"single":[44,0],"twin":[44,0],"triple":[49,0],"family":[95,0]}},{"city":"Bekopaka","name":"Olympe du Bemaraha","cat":"Standard","formula":"Room only","bf":16,"p":{"double":[38,0],"single":[38,0],"twin":[38,0],"triple":[110,0],"family":[123,0]}},{"city":"Bekopaka","name":"Soleil des Tsingy","cat":"Luxury","formula":"Room only","bf":0,"p":{"double":[149,0],"single":[126,0],"twin":[149,0],"triple":[196,1],"family":[196,0]}}],"cats":["Economy","Standard","Luxury"],"nights":{"tsiribihina-river-descent-3-days":[],"tsiribihina-river-kirindy-forest-4-days":["Kirindy"],"tsiribihina-river-kirindy-baobabs-5-days":["Kirindy","Kirindy"],"tsiribihina-river-tsingy-kirindy-6-days":["Bekopaka","Bekopaka","Kirindy"],"grand-tsiribihina-expedition-8-days":["Antsirabe","Bekopaka","Bekopaka","Kirindy","Kirindy"]},"extras":[{"id":"tana","city":"Antananarivo","label":"Arrival night in Antananarivo","trips":["grand-tsiribihina-expedition-8-days"]},{"id":"miandrivazo","city":"Miandrivazo","label":"Night in Miandrivazo before the river","trips":["tsiribihina-river-descent-3-days","tsiribihina-river-kirindy-forest-4-days","tsiribihina-river-kirindy-baobabs-5-days","tsiribihina-river-tsingy-kirindy-6-days"]},{"id":"morondava","city":"Morondava","label":"Night in Morondava at the end","trips":["tsiribihina-river-kirindy-forest-4-days","tsiribihina-river-kirindy-baobabs-5-days","tsiribihina-river-tsingy-kirindy-6-days","grand-tsiribihina-expedition-8-days"]}],"email":"tsiribihinadescent@gmail.com","trips":[{"slug":"tsiribihina-river-descent-3-days","name":"The Classic Tsiribihina Descent","days":3,"classic":true},{"slug":"tsiribihina-river-kirindy-forest-4-days","name":"River & Kirindy Forest","days":4,"classic":false},{"slug":"tsiribihina-river-kirindy-baobabs-5-days","name":"River, Kirindy & the Baobabs","days":5,"classic":false},{"slug":"tsiribihina-river-tsingy-kirindy-6-days","name":"River, Tsingy & Kirindy","days":6,"classic":false},{"slug":"grand-tsiribihina-expedition-8-days","name":"The Grand Tsiribihina Expedition","days":8,"classic":false}]};</script>
@@ -243,20 +273,49 @@ function summary(s,ref){var t=s.trip,h=s.hotel,x=[].map.call($("bk-extras").quer
  return "Booking request "+ref+"\nTrip: "+t.name+" ("+t.days+" days)\nBoat: "+s.boat+"\nRiver start: "+f.date.value+" ("+f.flex.value+")\nAdults: "+s.adults+(s.ages.length?"\nChildren ages: "+s.ages.join(", "):"")
  +"\nHotels: "+(h?"BOOK FOR ME - rooms: "+h.desc+(x.length?" | extra: "+x.join("; "):"")+" | "+h.pick.join(" | ")+" | total "+eur(h.total)+(h.approx?" (some rooms estimated)":""):"Client books own hotels")
  +"\nEstimated total: "+(s.total?eur(s.total):"on request")+"\nStart: "+f.start.value+" | Found us: "+f.source.value+"\nName: "+f.name.value+"\nEmail: "+f.email.value+"\nPhone: "+f.phone.value+"\nCountry: "+f.country.value+(f.msg.value?"\nRequests: "+f.msg.value:"")}
+function esc2(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fdate(v){return v?new Date(v+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"}):"—"}
+function detailTable(s,ref){var t=s.trip,h=s.hotel,rows=[],H=function(x){rows.push('<tr class="h"><td colspan="2">'+x+'</td></tr>')},R=function(k,v){rows.push('<tr><th>'+esc2(k)+'</th><td>'+v+'</td></tr>')};
+ if(ref){H("Booking reference");R("Reference","<strong>"+ref+"</strong>");R("Sent on",new Date().toLocaleString("en-GB"))}
+ H("Your trip");R("Trip",esc2(t.name)+" — "+t.days+" day"+(t.days>1?"s":""));R("Boat",esc2(s.boat));R("River start",esc2(fdate(f.date.value))+" <span class='small muted'>("+esc2(f.flex.value)+")</span>");R("Starting point",esc2(f.start.value));
+ H("Travellers");R("Adults",s.adults);R("Children",s.ages.length?s.ages.map(function(a){return +a<2?"under 2":a+" years"}).join(", "):"None");
+ H("Hotels");
+ if(!h)R("Hotels","You book your own hotels");
+ else{R("Rooms",esc2(h.desc||"—"));var x=[].map.call($("bk-extras").querySelectorAll("input:checked"),function(e){return e.parentNode.textContent.trim()});R("Extra nights",x.length?esc2(x.join(", ")):"None");h.pick.forEach(function(p){var i=p.indexOf(": ");R(p.slice(0,i),esc2(p.slice(i+2)))})}
+ H("Price (estimate)");var dl=$("bk-lines").querySelectorAll("dt");[].forEach.call(dl,function(d){var k=d.textContent;if(/^(Trip|Boat|River start|Travellers)$/.test(k))return;R(k,esc2(d.nextElementSibling.textContent))});
+ rows.push('<tr class="tot"><th>Estimated total</th><td>'+esc2($("bk-total").textContent)+'</td></tr>');
+ if(s.total)R("Balance before departure",esc2(eur(s.total-Math.round(s.total*C.deposit/100))));
+ H("Your details");R("Name",esc2(f.name.value));R("Email",esc2(f.email.value));R("WhatsApp / phone",esc2(f.phone.value||"—"));R("Country",esc2(f.country.value||"—"));R("Special requests",esc2(f.msg.value||"—"));
+ return '<table class="bk-dt">'+rows.join("")+'</table><p class="small muted">'+esc2($("bk-note").textContent)+'</p>'}
+var S=null;
+function show(id){["bk","bk-review","bk-ok"].forEach(function(x){var el=$(x);if(el)el.hidden=x!==id});var sum=document.querySelector(".bk-sum");if(sum)sum.hidden=id!=="bk";var st=document.querySelectorAll(".bk-steps li");[].forEach.call(st,function(li,i){li.className=(id==="bk"?i<4:id==="bk-review"?i<5:true)?"on":""});window.scrollTo({top:document.querySelector(".bk-steps").offsetTop-90,behavior:"smooth"})}
+function fp(s){return JSON.stringify([s.trip.slug,s.boat,f.date.value,s.adults,s.ages,f.email.value.toLowerCase(),s.hotel&&s.hotel.pick])}
 f.addEventListener("submit",function(e){e.preventDefault();var err=$("bk-err");err.hidden=true;
- var bad=!f.name.value.trim()?"Please enter your name.":!/^\S+@\S+\.\S+$/.test(f.email.value)?"Please enter a valid email.":!f.date.value?"Please choose a start date.":f.date.value<f.date.min?"Please choose a date at least "+C.minDays+" days from today, or contact us on WhatsApp for last-minute trips.":!f.terms.checked?"Please accept the booking terms.":(val("hbook")==="us"&&calc().hotel&&calc().hotel.short)?"Your rooms are too small for your group — please add a room.":"";
+ var c=calc();
+ var bad=!f.name.value.trim()?"Please enter your name.":!/^\S+@\S+\.\S+$/.test(f.email.value)?"Please enter a valid email.":!f.date.value?"Please choose a start date.":f.date.value<f.date.min?"Please choose a date at least "+C.minDays+" days from today, or contact us on WhatsApp for last-minute trips.":(c.ages.some(function(a){return a===""}))?"Please select the age of each child.":(c.hotel&&c.hotel.short)?"Your rooms are too small for your group — please add a room.":!f.terms.checked?"Please accept the booking terms.":"";
  if(bad){err.textContent=bad;err.hidden=false;return}
- var s=calc(),n=new Date(),ref="TD-"+n.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
- var text=summary(s,ref),wa="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello "+C.brand+"!\n"+text);
- var mail="mailto:"+C.email+"?subject="+encodeURIComponent("Booking request "+ref)+"&body="+encodeURIComponent(text);
- function done(){$("bk-mail").href=mail;f.hidden=true;document.querySelector(".bk-sum").hidden=true;$("bk-ref").textContent=ref;$("bk-wa").href=wa;$("bk-ok").hidden=false;$("bk-ok").scrollIntoView({behavior:"smooth"});if(window.gtag)gtag("event","generate_lead",{value:s.total||0,currency:"EUR"})}
+ S=c;$("bk-rv").innerHTML=detailTable(S,"");$("bk-chk").checked=false;$("bk-err2").hidden=true;
+ var dup=$("bk-dup");dup.hidden=true;try{var last=JSON.parse(localStorage.getItem("td_last")||"null");if(last&&last.fp===fp(S)&&Date.now()-last.t<864e5){dup.hidden=false;dup.innerHTML="⚠ You already sent this same request on "+new Date(last.t).toLocaleString("en-GB")+" (reference <strong>"+last.ref+"</strong>). You don't need to send it again — we will reply by email."}}catch(x){}
+ show("bk-review")});
+$("bk-edit").addEventListener("click",function(){show("bk")});
+var sending=false;
+$("bk-send").addEventListener("click",function(){if(sending)return;var e2=$("bk-err2");
+ if(!$("bk-chk").checked){e2.textContent="Please tick the box to confirm you have checked your booking.";e2.hidden=false;return}
  if(f.botcheck.checked)return;
- if(!C.key){window.open(wa,"_blank");done();return}
- var b=$("bk-btn");b.disabled=true;b.textContent="Sending…";
+ var s=S,n=new Date(),ref="TD-"+n.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ var text=summary(s,ref),wa="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello "+C.brand+"! About my booking "+ref+":\n"),
+  mail="mailto:"+C.email+"?subject="+encodeURIComponent("Booking "+ref)+"&body="+encodeURIComponent("Booking reference: "+ref+"\n\n");
+ function done(){$("bk-ref").textContent=ref;$("bk-okd").innerHTML=detailTable(s,ref);$("bk-mail").href=mail;$("bk-wa").href=wa;
+  try{localStorage.setItem("td_last",JSON.stringify({fp:fp(s),ref:ref,t:Date.now()}))}catch(x){}
+  show("bk-ok");if(window.gtag)gtag("event","generate_lead",{value:s.total||0,currency:"EUR"})}
+ if(!C.key){window.open("https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello "+C.brand+"!\n"+text),"_blank");done();return}
+ var b=$("bk-send");sending=true;b.disabled=true;b.textContent="Sending…";
  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
   body:JSON.stringify({access_key:C.key,subject:"New booking "+ref+" — "+s.trip.name+" — "+f.date.value,from_name:C.brand+" website",replyto:f.email.value,name:f.name.value,email:f.email.value,message:text})})
  .then(function(r){return r.json()}).then(function(j){if(j.success)done();else throw new Error(j.message||"error")})
- .catch(function(x){b.disabled=false;b.textContent="Send my booking request";err.innerHTML='Sending failed ('+String(x&&x.message||x).replace(/</g,"")+'). Please <a href="'+mail+'">send it by email</a> or <a href="'+wa+'" target="_blank" rel="noopener">on WhatsApp</a> — your details are already written.';err.hidden=false});
+ .catch(function(x){sending=false;b.disabled=false;b.textContent="Confirm and send ✓";
+  var fullMail="mailto:"+C.email+"?subject="+encodeURIComponent("Booking request "+ref)+"&body="+encodeURIComponent(text),fullWa="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hello "+C.brand+"!\n"+text);
+  e2.innerHTML='Sending failed ('+esc2(x&&x.message||x)+'). Please <a href="'+fullMail+'">send it by email</a> or <a href="'+fullWa+'" target="_blank" rel="noopener">on WhatsApp</a> — your details are already written.';e2.hidden=false});
 });
 })();</script>
 </main>
