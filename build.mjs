@@ -22,6 +22,7 @@ const abs = (p = "") => SITE_URL + p;
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const photo = (k) => PHOTOS[k];
 const priceLabel = (t) => t.price || "Free quote on WhatsApp";
+const BOOKING = await import("./booking.mjs");
 const BLOG = await import("./blog.mjs");
 
 /* ── Sary responsive ── */
@@ -104,12 +105,12 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
     <nav class="nav" aria-label="Main">
       ${NAV.map(([p, l]) => `<a href="${link(p)}"${route === p ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>
-    <a class="btn btn-sm btn-gold hdr-cta" href="${link("contact/")}">Get a quote</a>
+    <a class="btn btn-sm btn-gold hdr-cta" href="${link("book/")}">Book now</a>
     <details class="menu">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
       <div class="menu-panel">
         ${NAV.map(([p, l]) => `<a href="${link(p)}">${l}</a>`).join("")}
-        <a href="${link("contact/")}" class="btn btn-gold">Get a free quote</a>
+        <a href="${link("book/")}" class="btn btn-gold">Book your trip</a>
       </div>
     </details>
   </div>
@@ -132,6 +133,9 @@ ${body}
       <a href="${link("pirogue-or-chaland/")}">Pirogue or chaland?</a>
       <a href="${link("when-to-go/")}">When to go & what to bring</a>
       <a href="${link("faq/")}">FAQ</a>
+      <a href="${link("book/")}">Book online</a>
+      <a href="${link("booking-terms/")}">Booking terms</a>
+      <a href="${link("hotels/")}">Hotels &amp; prices</a>
       <a href="${link("about/")}">About us</a>
       <a href="${link("blog/")}">Travel guides</a>
     </div>
@@ -160,7 +164,7 @@ const hero = ({ k, eyebrow, h1, sub, ctas = true, small = false }) => `
     <h1>${h1}</h1>
     ${sub ? `<p class="hero-sub">${sub}</p>` : ""}
     ${ctas ? `<div class="cta-row">
-      <a class="btn btn-gold" href="${link("contact/")}">Plan my river trip ${ICON.arrow}</a>
+      <a class="btn btn-gold" href="${link("book/")}">Book your river trip ${ICON.arrow}</a>
       <a class="btn btn-ghost" href="${wa("Hello Tsiribihina Descent! I would like a quote for a river trip.")}" target="_blank" rel="noopener">${ICON.wa} Chat on WhatsApp</a>
     </div>` : ""}
   </div>
@@ -184,7 +188,7 @@ const ctaBand = (h = "Ready for the river?", p = "Tell us your dates, how many y
   <div class="wrap band-in">
     <div><h2>${h}</h2><p>${p}</p></div>
     <div class="cta-row">
-      <a class="btn btn-gold" href="${link("contact/")}">Get a free quote ${ICON.arrow}</a>
+      <a class="btn btn-gold" href="${link("book/")}">Book online ${ICON.arrow}</a>
       <a class="btn btn-ghost" href="${wa("Hello Tsiribihina Descent! I would like a quote for a river trip.")}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
     </div>
   </div>
@@ -338,7 +342,7 @@ ${hero({ k: t.photo, eyebrow: `${t.days} days · ${t.nights} nights`, h1: esc(t.
     <div class="side-box">
       <p class="side-h">Book this trip</p>
       <p>Send us your dates and group size. We reply with a clear program and a free quote.</p>
-      <a class="btn btn-gold btn-full" href="${link("contact/")}?trip=${encodeURIComponent(t.short)}">Get a free quote</a>
+      <a class="btn btn-gold btn-full" href="${link("book/")}?trip=${t.slug}">Book this trip</a>
       <a class="btn btn-wa btn-full" href="${wa(`Hello Tsiribihina Descent! I'm interested in "${t.name}" (${t.days} days). My dates: `)}" target="_blank" rel="noopener">${ICON.wa} Ask on WhatsApp</a>
       <p class="small muted">${esc(HOURS)}</p>
     </div>
@@ -528,6 +532,9 @@ ${hero({ k: "river", eyebrow: "Free quote", h1: "Plan your river trip", sub: "Fi
 /* ── BLOG ── */
 for (const p of BLOG.blogPages({ layout, hero, esc, link, abs, img, photo, picture, faqBlock, faqLd, crumbs, ctaBand, tripCard, TRIPS, ICON, BRAND })) add(p.route, p.html);
 
+/* ── BOOKING ── */
+for (const p of BOOKING.bookingPages({ layout, hero, esc, link, crumbs, TRIPS, ICON, BRAND, WHATSAPP, HOURS })) add(p.route, p.html);
+
 /* META_CHECK */
 for (const p of pages) { const m = p.html.match(/<meta name="description" content="([^"]*)"/); const n = m ? m[1].replace(/&[a-z]+;/g, "x").length : 0; if (n < 50 || n > 160) console.warn(`⚠ description ${n} litera: /${p.route}`); }
 
@@ -567,6 +574,7 @@ ${TRIPS.map((t) => `- [${t.name}](${abs(t.slug + "/")}): ${t.days} days, ${t.rou
 - [When to go & what to bring](${abs("when-to-go/")})
 - [FAQ](${abs("faq/")})
 - [Free quote](${abs("contact/")})
+- [Book online](${abs("book/")}): live price for the river by chaland, confirmation within 24 hours
 
 ## Travel guides
 ${BLOG.POSTS.map((p) => `- [${p.title}](${abs("blog/" + p.slug + "/")})`).join("\n")}

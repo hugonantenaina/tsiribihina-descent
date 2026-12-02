@@ -33,7 +33,7 @@ export const TRIPS = [
     days: 3, nights: 2,
     route: "Miandrivazo → Belo-sur-Tsiribihina",
     photo: "river",
-    price: "",
+    price: "From €310 pp",
     lead: "Three days on the river that cuts through the wild west of Madagascar: gorges and red cliffs, a waterfall to swim under, Sakalava villages, lemurs in the riverside trees and two nights camping on sandbanks.",
     best: "First-time river travellers, couples, families and photographers",
     plan: [
@@ -50,7 +50,7 @@ export const TRIPS = [
     days: 4, nights: 3,
     route: "Miandrivazo → Belo → Kirindy → Morondava",
     photo: "kirindy",
-    price: "",
+    price: "From €485 pp + hotels",
     lead: "The full river descent, then a night and a morning in Kirindy Forest — the best place in Madagascar to look for the fossa, as well as sifakas, brown lemurs and tiny mouse lemurs.",
     best: "Wildlife lovers with only a few days",
     plan: [
@@ -68,7 +68,7 @@ export const TRIPS = [
     days: 5, nights: 4,
     route: "Miandrivazo → Belo → Kirindy → Morondava",
     photo: "baobabs",
-    price: "",
+    price: "From €550 pp + hotels",
     lead: "The three icons of the Menabe region in one unhurried trip: the river, the dry forest of Kirindy, and sunset at the Avenue of the Baobabs.",
     best: "A complete first trip to western Madagascar",
     plan: [
@@ -87,14 +87,14 @@ export const TRIPS = [
     days: 6, nights: 5,
     route: "Miandrivazo → Belo → Bekopaka → Kirindy → Morondava",
     photo: "tsingy",
-    price: "",
+    price: "From €595 pp + hotels",
     lead: "From the river, head north to the Tsingy de Bemaraha, a UNESCO World Heritage forest of limestone needles, then south to Kirindy and the baobabs.",
     best: "Active travellers who want the river and the Tsingy",
     plan: [
       { t: "Miandrivazo — onto the river", d: "Start of the descent and first sandbank camp." },
       { t: "The heart of the Tsiribihina", d: "Waterfall, village, wildlife and the campfire night." },
       { t: "Belo → Bekopaka", d: "Arrive in Belo, then a 4x4 drive north with two river ferry crossings to Bekopaka, the village of the Tsingy." },
-      { t: "Tsingy de Bemaraha", d: "Guided hike in the Grand or Petit Tsingy (your choice, depending on fitness), and a pirogue ride in the Manambolo Gorge." },
+      { t: "Tsingy de Bemaraha", d: "Guided hike in the Petit Tsingy, with ladders and viewpoints over the limestone needles (Grand Tsingy on request)." },
       { t: "Bekopaka → Kirindy", d: "Drive south to Kirindy Forest. Night walk for nocturnal wildlife." },
       { t: "Kirindy → Baobabs → Morondava", d: "Dawn walk in Kirindy, then the Avenue of the Baobabs at sunset." },
     ],
@@ -107,7 +107,7 @@ export const TRIPS = [
     days: 8, nights: 7,
     route: "Antananarivo → Antsirabe → river → Tsingy → Kirindy → Morondava",
     photo: "tsingy2",
-    price: "",
+    price: "From €780 pp + hotels",
     lead: "The complete overland journey from the capital to the west coast: the highlands, the river, the Tsingy, Kirindy and the baobabs — with a private 4x4 and driver all the way.",
     best: "Travellers starting in Antananarivo who want the whole west",
     plan: [
@@ -129,12 +129,13 @@ export const INCLUDED = [
   "Local river guide, security staff and life jackets",
   "All meals on the river, cooked fresh by the camp crew, and drinking water",
   "Tents, mattresses and camping equipment; enclosed toilet at camp",
-  "Private 4x4 with driver for the road sections",
+  "Private 4x4 with driver and fuel, the Belo ferry and an English-speaking guide (trips of 4 days and more)",
   "Guided visits and park fees for Kirindy and the Tsingy (on the trips that include them)",
 ];
-export const NOT_INCLUDED = [
+export const NOT_INCLUDED = [ /* HOTELS_PATCH */
+  "Hotels — book your own, or let us book them at the prices on our hotels page",
   "International and domestic flights",
-  "Hotel meals and drinks in towns (unless agreed in your quote)",
+  "Meals and drinks in towns, outside the river days",
   "Travel insurance (strongly recommended)",
   "Tips for the crew, guides and driver",
 ];
@@ -147,8 +148,9 @@ export const FAQ = [
   { q: "Where do we sleep on the river?", a: "In tents on sandbanks along the river. The camp crew sets up the camp, cooks the meals and provides an enclosed toilet. The second night includes a big campfire." },
   { q: "Is the river trip safe for children?", a: "Yes, with the right boat. Families usually choose the chaland: it is stable and spacious, and life jackets are provided for everyone." },
   { q: "Do I need to be fit?", a: "No. On the river you sit in the boat while the crew paddles or drives. Short walks to the waterfall and villages are easy. Only the Grand Tsingy, on some longer trips, needs a good level of fitness." },
-  { q: "How do I get to Miandrivazo?", a: "Miandrivazo is a day's drive from Antananarivo (via Antsirabe) or from Morondava. We arrange the private 4x4 transfer as part of your trip." },
+  { q: "How do I get to Miandrivazo?", a: "Miandrivazo is a day's drive from Antananarivo (via Antsirabe) or from Morondava. On trips of 4 days and more the private 4x4 is included; for the 3-day descent we quote the transfer separately." },
   { q: "Can we continue to the Tsingy after the river?", a: "Yes. From Belo-sur-Tsiribihina, the road north leads to Bekopaka and the Tsingy de Bemaraha, which is usually open from about mid-May to mid-November." },
-  { q: "How much does the trip cost?", a: "The price depends on the boat (pirogue or chaland), the number of travellers and what you add after the river. Send us your dates and group size on WhatsApp for a free, detailed quote." },
+  { q: "How much does the trip cost?", a: "The 3-day descent by chaland starts from €310 per person for 4 travellers, all river fees included. Longer trips start from €485 per person, hotels not included. Our booking page shows the exact price for your group." },
+  { q: "Are hotels included?", a: "No. Trip prices exclude hotels so that each traveller can choose. Book your own, or let us book them for you at the prices listed on our hotels page — Economy, Standard or Luxury, double, twin or single rooms." },
   { q: "What should I bring?", a: "Light clothes with long sleeves, a warm layer for the evenings, a hat, sunscreen, insect repellent, a head torch, swimwear, sandals and a dry bag for your camera and phone." },
 ];

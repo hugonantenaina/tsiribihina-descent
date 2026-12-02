@@ -9,6 +9,66 @@
 ══════════════════════════════════════════════════════════════ */
 
 export const POSTS = [
+  /* ───────────────────────── COST ───────────────────────── */
+  {
+    slug: "tsiribihina-river-descent-cost",
+    title: "Tsiribihina River Descent Cost: 2027 Price Guide",
+    h1: "How much does the Tsiribihina River descent cost?",
+    meta: "What the Tsiribihina descent costs per person by chaland, why groups pay less, what is included and which extras to budget for. Price guide by our local team.",
+    date: "2026-11-30",
+    photo: "river2",
+    trip: "tsiribihina-river-descent-3-days",
+    excerpt: "Price per person by group size, what the boat price includes, and the extras most quotes forget.",
+    body: [
+      { p: "Prices for the Tsiribihina descent are hard to compare online. Big tour sites show complete two-week trips, and forum posts quote prices from years ago. This guide explains how the price of the river itself is built, so you can read any quote with confidence." },
+      { h: "The river part: roughly €130 to €355 per person" },
+      { p: "For the classic 3-day, 2-night descent by chaland, with full board and camping equipment, the boat usually costs between about €130 and €355 per person. The biggest factor is the size of your group: the boat, the fuel and the crew cost the same whether there are two of you or twelve, so the price per person falls quickly as the group grows." },
+      { list: [
+        "2 travellers: around €355 per person",
+        "4 travellers: around €285 per person",
+        "6 travellers: around €235 per person",
+        "10 travellers: around €170 per person",
+        "14 travellers: around €130 per person",
+      ] },
+      { p: "These are typical 2026–2027 boat prices for a private chaland. A pirogue trip is priced differently, and your quote shows the exact figure for your dates." },
+      { h: "Children" },
+      { p: "Very young children usually travel free on the boat, and school-age children often get a reduced rate. Tell us the ages of your children when you ask for a quote. See also our guide to [the river with kids](post:tsiribihina-river-with-kids)." },
+      { h: "What the boat price normally includes" },
+      { list: [
+        "The boat and its crew for 3 days and 2 nights",
+        "All meals from lunch on day 1 to lunch on day 3",
+        "Tents, mattresses and pillows",
+        "Bottled drinking water",
+        "The entrance to the waterfall",
+      ] },
+      { h: "Extras to budget for" },
+      { p: "This is where quotes differ. Check whether these are included:" },
+      { list: [
+        "Registration fees with the police, the river authority (APMF) and the commune of Masiakampy",
+        "A local river guide",
+        "A security escort on the boat",
+        "Your 4x4 and driver to Miandrivazo, and the pick-up in Belo-sur-Tsiribihina",
+        "The car ferry across the river at Belo, if you continue north to the Tsingy",
+        "A hotel night in Miandrivazo before the descent",
+        "Drinks, tips for the crew and personal expenses",
+      ] },
+      { h: "Why a full trip costs more than the river" },
+      { p: "Miandrivazo is a long drive from Antananarivo or Morondava, and Belo is far from everything. Most of a complete trip's price is the private 4x4 and driver for the road days, plus hotels and park fees if you add Kirindy or the Tsingy. A 4x4 costs the same for one traveller or four, so here again, travelling as a group lowers the price per person." },
+      { h: "How to get a fair price" },
+      { list: [
+        "Ask for one quote that includes the boat, the fees, the guide and the transfers",
+        "Check what is included before comparing prices",
+        "Book at least a month ahead in July and August, when boats fill up",
+        "Ask about joining other travellers if you are alone or a couple",
+      ] },
+      { tip: "Send us your dates, the number of adults and children, and where you start. We reply on WhatsApp with one clear price that includes everything listed above, with no surprises in Miandrivazo." },
+    ],
+    faq: [
+      { q: "How much does the Tsiribihina River descent cost?", a: "For the 3-day descent by chaland with full board, the boat usually costs about €130 to €355 per person, depending on the size of your group. Transfers, fees and hotels come on top." },
+      { q: "Is the Tsiribihina cheaper for groups?", a: "Yes. The boat, fuel, crew and 4x4 cost about the same for a small or a large group, so the price per person falls as the group grows." },
+      { q: "Do children pay full price on the river?", a: "Usually not. Very young children often travel free and school-age children get a reduced rate. Ask for a quote with their ages." },
+    ],
+  },
   /* ───────────────────────── 1 ───────────────────────── */
   {
     slug: "miandrivazo-to-belo-what-to-expect",
@@ -71,7 +131,7 @@ export const POSTS = [
         "Shade: a chaland has a roof; in a pirogue, a hat and sunscreen are essential",
       ] },
       { h: "Security on the river and on the roads" },
-      { p: "Good operators camp at the usual sandbanks near villages, travel with a local guide and security staff, and register the trip before departure. On some roads in the west, tour vehicles may travel in convoy when local authorities recommend it; your driver follows local advice. Ask any operator how they handle security — a clear answer is a good sign." },
+      { p: "Every descent is registered before departure with the police and the river authority (APMF) in Miandrivazo, and with the commune of Masiakampy where the boats leave. Good operators camp at the usual sandbanks near villages and travel with a local guide; a security escort can travel on the boat. On some roads in the west, tour vehicles may also travel in convoy when local authorities recommend it. Ask any operator how they handle security — a clear answer is a good sign." },
       { h: "Season and water level" },
       { p: "The descent runs in the dry season, from about April to November. From December to March, heavy rain makes the river and the dirt roads unpredictable, and most operators stop. See [when to go](page:when-to-go/) for the month-by-month details." },
       { h: "Health" },
@@ -105,7 +165,7 @@ export const POSTS = [
       { h: "Choose the chaland" },
       { p: "For families, the motorised chaland is the right boat. It is wide and stable, children can move around safely, the roof gives shade from the midday sun, and there is space for bags and snacks. A pirogue is beautiful but low and exposed, and long hours sitting still are hard for young children. See [pirogue or chaland](page:pirogue-or-chaland/)." },
       { h: "What age?" },
-      { p: "School-age children usually enjoy it most: they are old enough for the walk to the waterfall and for camping, and young enough to love the adventure. Families with younger children can do it too, with a chaland and a little extra planning. Tell us the ages when you ask for a quote and we adapt the days." },
+      { p: "School-age children usually enjoy it most: they are old enough for the walk to the waterfall and for camping, and young enough to love the adventure. Families with younger children can do it too, with a chaland and a little extra planning. Tell us the ages when you ask for a quote and we adapt the days. Young children usually travel free or at a reduced rate on the boat." },
       { h: "What children love" },
       { list: [
         "Spotting crocodiles on the banks — from the safety of the boat",
