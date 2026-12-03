@@ -240,3 +240,28 @@ ${CITIES.map(cityBlock).join("")}
     }),
   };
 }
+
+/* ══════════════ Vidiny isaky ny karazana efitrano, isaky ny hotely ══════════════
+   single / double / twin / triple / family(4). "a" = vidiny tombatombana (confirmé dans le devis). */
+const KW = { single: /single/i, double: /double|queen|king/i, twin: /twin/i, triple: /triple/i, family: /family|quad|apartment/i };
+const GENERIC = (r) => !/single|double|twin|triple|quad|family|suite|dormitory|apartment|queen|king/i.test(r);
+export function hotelCatalog() {
+  const names = [...new Set(HOTELS.map((h) => h[0] + "|" + h[1]))];
+  return names.map((key) => {
+    const all = HOTELS.filter((h) => h[0] + "|" + h[1] === key);
+    const base = all.some((h) => !/^eco/i.test(h[4])) ? all.filter((h) => !/^eco/i.test(h[4]) || all[0][2] === "Economy") : all;
+    const min = (rows) => (rows.length ? Math.min(...rows.map((h) => h[5])) : null);
+    const dbl = min(base.filter((h) => KW.double.test(h[4]) || (GENERIC(h[4]) && !/^(suite|studio)/i.test(h[4])))) ?? min(base);
+    const p = {
+      double: [dbl, 0],
+      single: min(base.filter((h) => KW.single.test(h[4]))) != null ? [min(base.filter((h) => KW.single.test(h[4]))), 0] : [dbl, 0],
+      twin: min(base.filter((h) => KW.twin.test(h[4]))) != null ? [min(base.filter((h) => KW.twin.test(h[4]))), 0] : [dbl, 0],
+      triple: min(base.filter((h) => KW.triple.test(h[4]))) != null ? [min(base.filter((h) => KW.triple.test(h[4]))), 0]
+        : min(base.filter((h) => KW.family.test(h[4]))) != null ? [min(base.filter((h) => KW.family.test(h[4]))), 1] : [Math.round(dbl * 1.5), 1],
+      family: min(base.filter((h) => KW.family.test(h[4]))) != null ? [min(base.filter((h) => KW.family.test(h[4]))), 0] : [dbl * 2, 1],
+    };
+    const h = all[0];
+    const bf = h[3] === "Room only" ? Math.max(0, ...all.map((x) => x[6] || 0)) : 0;
+    return { city: h[0], name: h[1], cat: h[2], formula: h[3], bf, p };
+  });
+}

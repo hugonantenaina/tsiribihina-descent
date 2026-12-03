@@ -50,6 +50,7 @@ const NAV = [
   ["when-to-go/", "When to go"],
   ["faq/", "FAQ"],
   ["blog/", "Guides"],
+  ["hotels/", "Hotels"],
   ["about/", "About"],
 ];
 
@@ -90,7 +91,6 @@ function layout({ route, title, description, body, jsonld = [], ogPhoto = "river
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f3b39">
 <link rel="icon" href="${link("favicon.svg")}" type="image/svg+xml">
-<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -166,6 +166,7 @@ const hero = ({ k, eyebrow, h1, sub, ctas = true, small = false }) => `
     ${ctas ? `<div class="cta-row">
       <a class="btn btn-gold" href="${link("book/")}">Book your river trip ${ICON.arrow}</a>
       <a class="btn btn-ghost" href="${wa("Hello Tsiribihina Descent! I would like a quote for a river trip.")}" target="_blank" rel="noopener">${ICON.wa} Chat on WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:${EMAIL || "tsiribihinadescent@gmail.com"}?subject=${encodeURIComponent("Tsiribihina river trip")}">✉ Email us</a>
     </div>` : ""}
   </div>
 </section>`;
@@ -190,6 +191,7 @@ const ctaBand = (h = "Ready for the river?", p = "Tell us your dates, how many y
     <div class="cta-row">
       <a class="btn btn-gold" href="${link("book/")}">Book online ${ICON.arrow}</a>
       <a class="btn btn-ghost" href="${wa("Hello Tsiribihina Descent! I would like a quote for a river trip.")}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:${EMAIL || "tsiribihinadescent@gmail.com"}?subject=${encodeURIComponent("Tsiribihina river trip")}">✉ Email</a>
     </div>
   </div>
 </section>`;
@@ -271,6 +273,8 @@ ${hero({ k: "river", eyebrow: "Western Madagascar · April to November", h1: "Ts
   </div>
 </section>
 
+${BOOKING.homeBooking({ link, esc, ICON, WHATSAPP, EMAIL })}
+
 <section class="sec wrap split split-even">
   <div>
     <p class="kicker">On every trip</p>
@@ -344,6 +348,7 @@ ${hero({ k: t.photo, eyebrow: `${t.days} days · ${t.nights} nights`, h1: esc(t.
       <p>Send us your dates and group size. We reply with a clear program and a free quote.</p>
       <a class="btn btn-gold btn-full" href="${link("book/")}?trip=${t.slug}">Book this trip</a>
       <a class="btn btn-wa btn-full" href="${wa(`Hello Tsiribihina Descent! I'm interested in "${t.name}" (${t.days} days). My dates: `)}" target="_blank" rel="noopener">${ICON.wa} Ask on WhatsApp</a>
+      <a class="btn btn-dark btn-full" style="margin-top:8px" href="mailto:${EMAIL || "tsiribihinadescent@gmail.com"}?subject=${encodeURIComponent(t.name + " — booking question")}">✉ Ask by email</a>
       <p class="small muted">${esc(HOURS)}</p>
     </div>
   </aside>
@@ -582,6 +587,7 @@ ${BLOG.POSTS.map((p) => `- [${p.title}](${abs("blog/" + p.slug + "/")})`).join("
 
 /* static assets */
 for (const f of ["styles.css", "app.js", "favicon.svg"]) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, f));
+if (fs.existsSync(path.join(ROOT, "images"))) fs.cpSync(path.join(ROOT, "images"), path.join(OUT, "images"), { recursive: true });
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 if (CUSTOM_DOMAIN) fs.writeFileSync(path.join(OUT, "CNAME"), CUSTOM_DOMAIN + "\n");
 /* app.js mila mahalala ny WhatsApp */

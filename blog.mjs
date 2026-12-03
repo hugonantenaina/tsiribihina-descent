@@ -16,7 +16,7 @@ export const POSTS = [
     h1: "How much does the Tsiribihina River descent cost?",
     meta: "What the Tsiribihina descent costs per person by chaland, why groups pay less, what is included and which extras to budget for. Price guide by our local team.",
     date: "2026-11-30",
-    photo: "river2",
+    photo: "onboard",
     trip: "tsiribihina-river-descent-3-days",
     excerpt: "Price per person by group size, what the boat price includes, and the extras most quotes forget.",
     body: [
@@ -76,7 +76,7 @@ export const POSTS = [
     h1: "Miandrivazo to Belo: what to expect on the Tsiribihina",
     meta: "Where the boats start, how long each day on the water lasts, where you sleep, what you eat and how you get out at Belo. A practical guide to the river.",
     date: "2026-11-30",
-    photo: "river",
+    photo: "landing",
     trip: "tsiribihina-river-descent-3-days",
     excerpt: "Masiakampy, the gorges, the waterfall, the sandbank camps and the arrival in Belo — the river trip explained step by step.",
     body: [
@@ -116,7 +116,7 @@ export const POSTS = [
     h1: "Is the Tsiribihina River descent safe?",
     meta: "Crocodiles, swimming, life jackets, security on the river and the roads, and the best season. What to check before you book the Tsiribihina descent.",
     date: "2026-11-30",
-    photo: "river3",
+    photo: "deck",
     trip: "tsiribihina-river-descent-3-days",
     excerpt: "Crocodiles, life jackets, security and the season: the questions travellers ask before booking, answered honestly.",
     body: [
@@ -157,7 +157,7 @@ export const POSTS = [
     h1: "The Tsiribihina River with kids",
     meta: "Can you do the Tsiribihina descent with children? Which boat to choose, what age works, how the camps look and what to pack for a family river trip.",
     date: "2026-11-30",
-    photo: "river2",
+    photo: "baobabs",
     trip: "tsiribihina-river-kirindy-baobabs-5-days",
     excerpt: "Which boat, what age, what children love on the river and what to pack for a family descent.",
     body: [

@@ -1,0 +1,50 @@
+FAMETRAHANA NY GOOGLE SHEET + EMAIL MANDEHA HO AZY (indray mandeha ihany, ~15 minitra)
+==================================================================================
+
+1. Midira ao amin'ny Google amin'ny kaonty tsiribihinadescent@gmail.com
+   (ity kaonty ity no handefa ny email rehetra any amin'ny client).
+
+2. Sokafy https://sheets.new  → omeo anarana: "Tsiribihina Bookings"
+
+3. Menu Extensions → Apps Script
+   - Fafao izay code rehetra ao amin'ny "Code.gs", apetaho ao ny votoatin'ny Code.gs
+   - Tsindrio "+" (Files) → Script → anarana: Templates → apetaho ao ny votoatin'ny Templates.gs
+   - Tsindrio 💾 (Save)
+
+4. Ambony: safidio ny fonction "setup" → Run
+   - Google hangataka alalana: Review permissions → safidio tsiribihinadescent@gmail.com
+   - "Google hasn't verified this app" → Advanced → Go to ... (unsafe) → Allow
+     (ara-dalàna io: script-nao manokana io)
+   - Miverina any amin'ny Sheet: misy sheet 2 vaovao "Bookings" sy "Settings"
+
+5. Ao amin'ny sheet "Settings": fenoy ny banky (Bank name, Account holder, IBAN / RIB, SWIFT / BIC),
+   ary raha misy: Wise, NIF/STAT.
+
+6. Ao amin'ny Apps Script: Deploy → New deployment
+   - ⚙️ Select type → Web app
+   - Execute as: Me (tsiribihinadescent@gmail.com)
+   - Who has access: Anyone
+   - Deploy → adikao ilay "Web app URL" (https://script.google.com/macros/s/..../exec)
+
+7. Ao amin'ny Mac: sokafy booking.mjs, apetaho ilay URL:
+      export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/..../exec";
+   dia: npm run deploy
+
+8. Andramo: manaova famandrihana ao amin'ny site amin'ny email hafa (ohatra hugoniri32@gmail.com)
+   → tokony ho tonga ao amin'io email io ny "We received your booking request"
+   → tokony ho tonga ao amin'ny tsiribihinadescent@gmail.com ny "🆕 New booking"
+   → tokony hisy andalana vaovao ao amin'ny sheet "Bookings"
+
+NY ASA ISAKY NY FAMANDRIHANA
+----------------------------
+a) Mahazo email "🆕 New booking" ianao → jereo ny sambo (La Sirène) sy ny hotely.
+b) Ao amin'ny sheet "Bookings", ao amin'ny tsanganana mavo:
+   - FINAL hotels (edit): ovay raha feno ny hotely iray (ohatra "Kirindy: Relais du Kirindy x1 night")
+   - FINAL total € (edit): ovay raha miova ny vidiny (pirogue, vondrona, hotely hafa…)
+c) Tsindrio ilay andalana → menu "Tsiribihina" → 1) Send confirmation + invoice
+   → mandeha ny email + invoice PDF (INV-2027-001…), Status = "Confirmed — awaiting deposit"
+d) Rehefa tonga ny acompte ao amin'ny banky → menu 2) Deposit received → send receipt
+e) Rehefa voaloa ny sisa → menu 3) Balance received → paid in full
+
+Raha ovaina ny code amin'ny ho avy: Deploy → Manage deployments → ✏️ → Version: New version → Deploy
+(mijanona ho mitovy ny URL).

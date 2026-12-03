@@ -20,7 +20,7 @@ export const PHONE_DISPLAY = "+261 33 18 476 92";
 
 /* Email: apetraho rehefa misy email manokana (ohatra hello@tsiribihinadescent.com).
    Raha "" dia tsy miseho. */
-export const EMAIL = "";
+export const EMAIL = "tsiribihinadescent@gmail.com";
 
 /* Ora fiasana (ora eto Madagasikara) */
 export const HOURS = "Mon–Sat, 8:00–22:00 (Madagascar time, UTC+3)";

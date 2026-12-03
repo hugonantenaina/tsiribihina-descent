@@ -6,20 +6,33 @@
 /* ── SARY ──
    Sary Cloudinary: ny "path" ihany no soratana; ny haben'ny sary dia
    amboarina ho azy (w_800, w_1600…). */
-const CLD = "https://res.cloudinary.com/dloqrnvp8/image/upload";
-export const img = (path, w = 1600) =>
-  path.startsWith("http") ? path : `${CLD}/q_auto,f_auto,w_${w}/${path}`;
+/* Sary manokana an'ny Tsiribihina Descent: ao amin'ny dossier images/
+   (anarana-480.webp, -800, -1200, -1600, ary -1200.jpg ho an'ny Facebook/Google) */
+import { SITE_URL } from "./site.config.mjs";
+const SIZES = [480, 800, 1200, 1600];
+export const img = (path, w = 1600) => {
+  if (path.startsWith("http")) return path;
+  const s = SIZES.find((x) => x >= w) || 1600;
+  return `${SITE_URL}images/${path}-${s}.${w === 1200 ? "jpg" : "webp"}`;
+};
 
 export const PHOTOS = {
-  river:   { src: "v1779706626/20250810-063819_fnm8kk.jpg", alt: "Morning on the Tsiribihina River, western Madagascar" },
-  river2:  { src: "https://i.ibb.co/Y774QKWz/IMG-20260224-WA0044.jpg", alt: "On the Tsiribihina River" },
-  river3:  { src: "https://i.ibb.co/Y7RLj7y6/IMG-20260224-WA0039.jpg", alt: "Riverside life along the Tsiribihina" },
-  kirindy: { src: "v1779706764/IMG-20251030-WA0008_uki3cp.jpg", alt: "Kirindy Forest, home of the fossa" },
-  lemur:   { src: "v1779706214/IMG-20251030-WA0058_ddsyrf.jpg", alt: "Lemur in the dry forest of western Madagascar" },
-  baobabs: { src: "v1779708876/IMG-20260224-WA0019_ls19mp.jpg", alt: "Avenue of the Baobabs near Morondava" },
-  sunset:  { src: "v1779709145/20250729-173834_qapii8.jpg", alt: "Sunset at the Avenue of the Baobabs" },
-  tsingy:  { src: "v1779708924/20250817-102639_ejnyox.jpg", alt: "Limestone pinnacles of the Tsingy de Bemaraha" },
-  tsingy2: { src: "v1779708056/20250804-103923_incpvt.jpg", alt: "Hiking in the Tsingy de Bemaraha" },
+  river:     { src: "tsiribihina-chaland-sunset-sandbank", alt: "Chaland moored on a Tsiribihina River sandbank at sunset" },
+  river2:    { src: "tsiribihina-chaland-sandbank-camp", alt: "Chaland with its shaded upper deck at a sandbank camp on the Tsiribihina River" },
+  river3:    { src: "tsiribihina-gorge-red-cliffs", alt: "Red sandstone cliffs of the Tsiribihina River gorges" },
+  kirindy:   { src: "anosin-ampela-waterfall-pool", alt: "Anosin'Ampela waterfall and its natural swimming pool, near the Tsiribihina River" },
+  lemur:     { src: "tsiribihina-crew-campfire-guitar", alt: "Our river crew playing guitar around the campfire on a sandbank" },
+  baobabs:   { src: "tsiribihina-sandbank-tents-dusk", alt: "Tents on a wide sandbank of the Tsiribihina River at dusk" },
+  sunset:    { src: "tsiribihina-river-sunset", alt: "Sunset over the Tsiribihina River, western Madagascar" },
+  tsingy:    { src: "tsiribihina-gorge-cliffs", alt: "Cliffs and dry forest along the Tsiribihina River gorge" },
+  tsingy2:   { src: "tsiribihina-chaland-riverbank", alt: "Chaland on the riverbank under a clear dry-season sky" },
+  waterfall: { src: "anosin-ampela-waterfall", alt: "Anosin'Ampela waterfall falling into a clear pool" },
+  tent:      { src: "tsiribihina-tent-sandbank", alt: "Tent pitched on a quiet sandbank of the Tsiribihina River at dusk" },
+  campfire:  { src: "tsiribihina-campfire-night", alt: "Campfire night on a Tsiribihina River sandbank" },
+  meal:      { src: "tsiribihina-river-meal-prawns", alt: "Freshwater prawns cooked by the camp crew on the river" },
+  deck:      { src: "tsiribihina-chaland-top-deck", alt: "Shaded top deck of a chaland with sun loungers" },
+  landing:   { src: "masiakampy-landing-chalands", alt: "Chalands waiting at the Masiakampy landing, start of the Tsiribihina descent" },
+  onboard:   { src: "tsiribihina-chaland-on-board", alt: "Inside a chaland: shaded deck with benches and a dining table" },
 };
 
 /* ── DIA ──
