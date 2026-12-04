@@ -14,6 +14,10 @@
 <meta property="og:image" content="https://tsiribihinadescent.com/images/tsiribihina-chaland-sunset-sandbank-1200.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f3b39">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CM612WSLF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1CM612WSLF");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+if(h.indexOf("wa.me")>-1)gtag("event","whatsapp_click",{page:location.pathname});else if(h.indexOf("mailto:")===0)gtag("event","email_click",{page:location.pathname});else if(h.indexOf("/book")>-1)gtag("event","book_click",{page:location.pathname})});</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,6 +321,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var err=$("bk-err");e
  if(bad){err.textContent=bad;err.hidden=false;return}
  S=c;$("bk-rv").innerHTML=detailTable(S,"");$("bk-chk").checked=false;$("bk-err2").hidden=true;
  var dup=$("bk-dup");dup.hidden=true;try{var last=JSON.parse(localStorage.getItem("td_last")||"null");if(last&&last.fp===fp(S)&&Date.now()-last.t<864e5){dup.hidden=false;dup.innerHTML="⚠ You already sent this same request on "+new Date(last.t).toLocaleString("en-GB")+" (reference <strong>"+last.ref+"</strong>). You don't need to send it again — we will reply by email."}}catch(x){}
+ if(window.gtag)gtag("event","begin_checkout",{value:c.total||0,currency:"EUR",items:[{item_name:c.trip.name}]});
  show("bk-review")});
 $("bk-edit").addEventListener("click",function(){show("bk")});
 var sending=false;
